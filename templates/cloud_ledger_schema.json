@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "spreadsheet_title": "费曼学习冷启动总台账 (Feynman Study Loop Ledger)",
+  "tabs": [
+    {
+      "name": "学习进度看板",
+      "english_name": "Progress Dashboard",
+      "purpose": "Track node-level mastery and 48h cold-start recall status across multiple parallel study tracks.",
+      "columns": [
+        "学习专题",
+        "课包编号",
+        "课包主题",
+        "节点编号",
+        "节点名称",
+        "状态",
+        "通关日期",
+        "48h复测状态"
+      ],
+      "allowed_values": {
+        "状态": [
+          "未开始",
+          "进行中",
+          "已通关"
+        ],
+        "48h复测状态": [
+          "待复测",
+          "已通过",
+          "未通过"
+        ]
+      },
+      "kpi_formulas": {
+        "已通关数": "=COUNTIF(G8:G1000,\"已通关\")",
+        "进行中数": "=COUNTIF(G8:G1000,\"进行中\")",
+        "未开始数": "=COUNTIF(G8:G1000,\"未开始\")",
+        "完成率": "=IFERROR(COUNTIF(G8:G1000,\"已通关\")/COUNTA(E8:E1000),0)"
+      }
+    },
+    {
+      "name": "冷启动盲区卡片",
+      "english_name": "Cold-Start Review Cards",
+      "purpose": "Archive Stage 3 Feynman takeaways, failure boundaries, cleared red flags, and hint-free 24-72h recall prompts.",
+      "columns": [
+        "日期",
+        "学习专题",
+        "课包",
+        "节点",
+        "已掌握核心",
+        "有效比喻与边界",
+        "曾踩过的坑与校准点",
+        "隔天冷启动盲区题（零提示）",
+        "48h复测结果",
+        "本地同步状态"
+      ],
+      "allowed_values": {
+        "48h复测结果": [
+          "待复测",
+          "已通过",
+          "未通过"
+        ],
+        "本地同步状态": [
+          "已同步本地",
+          "待本地上线补写",
+          "仅云端"
+        ]
+      }
+    },
+    {
+      "name": "课件教材库",
+      "english_name": "Courseware Library",
+      "purpose": "Pre-ingested syllabus and structured teaching notes so sessions work seamlessly across mobile, web, and offline desktops.",
+      "columns": [
+        "学习专题",
+        "课包编号",
+        "课包主题",
+        "节点编号",
+        "节点名称",
+        "底层机制与止损线",
+        "比喻锚点与失效边界",
+        "正式术语",
+        "红色误区与追问探针"
+      ]
+    }
+  ]
+}
